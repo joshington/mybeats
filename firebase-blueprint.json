@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Genre": {
+      "title": "Genre",
+      "description": "Music genre for beats",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Collection of beats",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "genreId": { "type": "string" },
+        "description": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "genreId"]
+    },
+    "Beat": {
+      "title": "Beat",
+      "description": "Individual music beat",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "albumId": { "type": "string" },
+        "genreId": { "type": "string" },
+        "description": { "type": "string" },
+        "audioFile": { "type": "string" },
+        "price": { "type": "number" },
+        "duration": { "type": "string" },
+        "bpm": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "reserved", "sold", "downloaded"] },
+        "downloadCount": { "type": "number" },
+        "maxDownloads": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isFavorite": { "type": "boolean" }
+      },
+      "required": ["title", "audioFile", "price", "status"]
+    },
+    "Buyer": {
+      "title": "Buyer",
+      "description": "User profile for buyers",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "country": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "License": {
+      "title": "License",
+      "description": "License tier for beat purchases",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["basic", "premium", "unlimited", "exclusive"] },
+        "displayName": { "type": "string" },
+        "priceAddon": { "type": "number" },
+        "isAvailableOnline": { "type": "boolean" },
+        "description": { "type": "string" },
+        "includesMp3": { "type": "boolean" },
+        "includesWav": { "type": "boolean" },
+        "includesStems": { "type": "boolean" },
+        "streamLimit": { "type": "string" },
+        "salesLimit": { "type": "string" }
+      },
+      "required": ["type", "displayName", "priceAddon"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Purchase record",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "beatId": { "type": "string" },
+        "licenseId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed", "cancelled"] },
+        "paymentMethod": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "beatId", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "genres": {
+      "schema": "Genre",
+      "description": "Collection of music genres"
+    },
+    "albums": {
+      "schema": "Album",
+      "description": "Collection of beat albums"
+    },
+    "beats": {
+      "schema": "Beat",
+      "description": "Collection of individual beats"
+    },
+    "buyers": {
+      "schema": "Buyer",
+      "description": "User profiles for buyers"
+    },
+    "licenses": {
+      "schema": "License",
+      "description": "Available licensing tiers"
+    },
+    "transactions": {
+      "schema": "Transaction",
+      "description": "Purchase logs"
+    }
+  }
+}
